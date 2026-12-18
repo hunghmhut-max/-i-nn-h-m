@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Fruit Stall Sort</title>
+<meta name="claude:search" content="A casual mobile-style puzzle game. Tap a cup, then tap another to pour matching fruits until every cup holds one kind. Finish levels to earn dishes, sell them for coins and decorate your own street-food stall. Bright, cartoon look; similar to water sort or ball sort games.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#ffe9d6;color:#4a2c1a;overflow:hidden}
@@ -100,8 +101,9 @@ const SAYS = ['You can do it!','Nice move!','Almost there!','Fresh fruit, fresh 
 
 // ---------- save ----------
 const SAVE_KEY = 'fruit-stall-sort-v1';
-let save = Object.assign({level:1,coins:0,owned:[],noAds:false}, JSON.parse(localStorage.getItem(SAVE_KEY)||'{}'));
-const persist = () => localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+let save = {level:1,coins:0,owned:[],noAds:false};
+try{ Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)||'{}')); }catch(e){}
+const persist = () => { try{ localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }catch(e){} };
 
 // ---------- sound ----------
 let actx;
@@ -295,7 +297,7 @@ function renderStall(){
 document.getElementById('stallBtn').onclick = () => { renderStall(); document.getElementById('mStall').classList.add('show'); };
 document.getElementById('closeStall').onclick = () => document.getElementById('mStall').classList.remove('show');
 // IAP placeholders: wire to Google Play Billing / StoreKit in the native wrapper
-document.getElementById('noAds').onclick = () => { save.noAds = true; persist(); document.getElementById('banner').style.display='none'; alert('Ads removed (test purchase).'); };
+document.getElementById('noAds').onclick = () => { save.noAds = true; persist(); document.getElementById('banner').style.display='none'; say('Ads removed (test purchase).'); };
 document.getElementById('coinPack').onclick = () => { save.coins += 500; persist(); renderStall(); updateCoins(); };
 if (save.noAds) document.getElementById('banner').style.display='none';
 
