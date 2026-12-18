@@ -67,7 +67,7 @@ python -m videostudio prep logo logo.jpg logo.png | prep bed nhac.wav 90 112 | p
 ## Ghi chú
 - **Chép lời (Whisper)**: lần đầu tải mô hình (~460MB cho `small`) rồi dùng offline mãi.
 - Dữ liệu app (giọng, mô hình) lưu ở `%APPDATA%\VideoStudio` (Windows) hoặc `~/.videostudio`.
-- Font Inter & Liberation (giấy phép OFL, xem `videostudio/assets/fonts/LICENSE-*.txt`). Bộ cài Windows kèm ffmpeg bản GPL của BtbN.
+- Font Inter & Liberation (giấy phép OFL, xem `videostudio/assets/fonts/LICENSE-*.txt`). Bộ cài Windows kèm ffmpeg bản GPL (gyan.dev / BtbN).
 - Quy tắc nội dung từ skill vẫn áp dụng: không bịa số liệu, mọi số liệu có nguồn; video y tế không cam kết khỏi bệnh; không dùng ảnh người nổi tiếng/logo người khác khi chưa có quyền.
 
 ## Cấu trúc
