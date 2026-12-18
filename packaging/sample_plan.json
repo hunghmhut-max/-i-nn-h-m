@@ -1,0 +1,7 @@
+{"theme": "viettimes", "scenes": [
+  {"dur": 2.5, "layout": "full", "source": "ĐỒ HOẠ: MINH HOẠ", "elements": [
+    {"type": "kicker", "text": "KIỂM TRA · VIDEOSTUDIO"},
+    {"type": "bignum", "text": "5.318", "at": 0.4},
+    {"type": "headline", "text": "Dựng video *offline* trên máy tính", "at": 0.9}]},
+  {"dur": 2.0, "layout": "full", "elements": [
+    {"type": "alert", "text": "Trúng thầu sát giá", "fill": true, "at": 0.3}]}]}

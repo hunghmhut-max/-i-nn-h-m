@@ -1,0 +1,94 @@
+name: Build Windows app
+
+on:
+  push:
+    branches: ["main", "claude/**"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cài thư viện
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          pip install "PySide6>=6.6" numpy Pillow pyinstaller
+          pip install piper-tts || echo "::warning::piper-tts không cài được"
+          pip install faster-whisper || echo "::warning::faster-whisper không cài được"
+          pip install edge-tts || true
+
+      - name: Tải ffmpeg (bản 7.1 GPL)
+        shell: pwsh
+        run: |
+          $url = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n7.1-latest-win64-gpl-7.1.zip"
+          Invoke-WebRequest $url -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffx
+          New-Item -ItemType Directory -Force bin | Out-Null
+          Get-ChildItem ffx -Recurse -Include ffmpeg.exe,ffprobe.exe | Copy-Item -Destination bin
+          Get-ChildItem bin
+
+      - name: Kèm sẵn giọng đọc offline VAIS1000
+        shell: bash
+        run: |
+          mkdir -p videostudio/assets/voices
+          curl -sSL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-vi_VN-vais1000-medium.tar.bz2 | tar xj -C videostudio/assets/voices
+          rm -rf videostudio/assets/voices/*/espeak-ng-data
+          ls -R videostudio/assets/voices | head
+
+      - name: Kiểm tra nhanh (render thử không giao diện)
+        shell: bash
+        env:
+          PATH_FF: ${{ github.workspace }}/bin
+        run: |
+          export PATH="$PATH_FF:$PATH"
+          python -m videostudio prep bg map test_bg.png
+          printf 'Xin chào các bạn.\nĐây là video thử nghiệm.\n' > s.txt
+          python -m videostudio voice s.txt vo.wav --piper || echo "::warning::giọng offline lỗi"
+          python packaging/smoke_test.py
+
+      - name: Đóng gói PyInstaller
+        shell: bash
+        run: pyinstaller --noconfirm packaging/VideoStudio.spec
+
+      - name: Chạy thử bản đóng gói
+        shell: bash
+        run: |
+          ./dist/VideoStudio/VideoStudio.exe news packaging/sample_plan.json smoke.mp4
+          ls -la smoke.mp4
+
+      - name: Tạo bộ cài (Inno Setup)
+        shell: pwsh
+        run: |
+          $env:APP_VERSION = "${{ github.ref_type == 'tag' && github.ref_name || '1.0.0' }}".TrimStart('v')
+          choco install innosetup -y --no-progress | Out-Null
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" packaging\installer.iss
+          Compress-Archive -Path dist\VideoStudio -DestinationPath dist\VideoStudio-portable.zip
+          Get-ChildItem dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VideoStudio-Windows
+          path: |
+            dist/VideoStudio-Setup-*.exe
+            dist/VideoStudio-portable.zip
+          retention-days: 30
+
+      - name: Phát hành (khi gắn tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/VideoStudio-Setup-*.exe
+            dist/VideoStudio-portable.zip
