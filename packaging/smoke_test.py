@@ -4,6 +4,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+for _s in (sys.stdout, sys.stderr):
+    _s.reconfigure(encoding="utf-8", errors="replace")
 from videostudio.core import media  # noqa: E402
 from videostudio.styles.neon import render as neon, silence  # noqa: E402
 from videostudio.styles.news import render as news  # noqa: E402
