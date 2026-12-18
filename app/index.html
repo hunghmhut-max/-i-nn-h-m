@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://graph.facebook.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1f5eff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nhắn Tin Page">
+<meta name="description" content="Gửi tin nhắn tới những người đã nhắn tin cho Fanpage, qua Messenger API chính thức của Facebook.">
+<title>Nhắn Tin Fanpage</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="icons/icon.svg" alt="" width="30" height="30">
+    <span>Nhắn Tin Fanpage</span>
+  </div>
+  <div class="topbar-right">
+    <button type="button" class="btn btn-ghost btn-sm" id="installBtn" hidden>Cài ứng dụng</button>
+    <div class="page-chip" id="pageChip" hidden title="Fanpage đang kết nối">
+      <span class="dot"></span><span id="pageChipName"></span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Các bước">
+  <button type="button" role="tab" id="tabbtn-connect" data-tab="connect" aria-selected="true">1. Kết nối</button>
+  <button type="button" role="tab" id="tabbtn-recipients" data-tab="recipients" aria-selected="false">2. Người nhận <span class="count" id="selCountTab">0</span></button>
+  <button type="button" role="tab" id="tabbtn-compose" data-tab="compose" aria-selected="false">3. Soạn &amp; gửi</button>
+  <button type="button" role="tab" id="tabbtn-log" data-tab="log" aria-selected="false">Nhật ký</button>
+</nav>
+
+<main>
+  <!-- ============ 1. KẾT NỐI ============ -->
+  <section class="panel" id="tab-connect" role="tabpanel" aria-labelledby="tabbtn-connect">
+    <div class="card">
+      <h2>Kết nối Fanpage</h2>
+      <p class="muted">Dán <b>Page Access Token</b> hoặc <b>User Access Token</b> có quyền <code>pages_messaging</code>. App không cần mật khẩu Facebook. Token chỉ lưu trên thiết bị này.</p>
+
+      <label class="field">
+        <span>Access token</span>
+        <div class="input-row">
+          <input type="password" id="tokenInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="EAAG...">
+          <button type="button" class="btn btn-ghost" id="toggleToken" aria-label="Hiện hoặc ẩn token">Hiện</button>
+        </div>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="rememberToken" checked>
+        <span>Ghi nhớ token trên thiết bị này (bỏ chọn nếu dùng máy chung)</span>
+      </label>
+
+      <details class="advanced">
+        <summary>Nâng cao</summary>
+        <label class="field">
+          <span>Phiên bản Graph API</span>
+          <input type="text" id="apiVersion" value="v26.0" spellcheck="false">
+        </label>
+      </details>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="connectBtn">Kết nối</button>
+        <button type="button" class="btn btn-ghost" id="logoutBtn">Xoá token</button>
+      </div>
+
+      <div id="pagePicker" class="picker" hidden>
+        <label class="field">
+          <span>Tài khoản này quản lý nhiều page. Chọn page cần nhắn:</span>
+          <select id="pageSelect"></select>
+        </label>
+        <button type="button" class="btn btn-primary" id="usePageBtn">Dùng page này</button>
+      </div>
+
+      <p class="status" id="connectStatus" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h2>Lấy token ở đâu?</h2>
+      <ol class="steps">
+        <li>Vào <b>developers.facebook.com</b> → <b>My Apps</b> → <b>Create App</b>, chọn mục đích nhắn tin với khách hàng trên Messenger (loại Business).</li>
+        <li>Trong app, mở phần cài đặt <b>Messenger API</b> → <b>Generate access tokens</b> → kết nối Fanpage → bấm <b>Generate</b> và sao chép token của page.</li>
+        <li>Hoặc dùng <b>Graph API Explorer</b>: chọn app, thêm quyền <code>pages_show_list</code>, <code>pages_messaging</code>, <code>pages_read_engagement</code>, <code>pages_manage_metadata</code>, bấm <b>Generate Access Token</b> rồi dán token người dùng vào đây. App sẽ tự liệt kê các page của bạn.</li>
+        <li>Muốn nhắn cho khách thật (không phải quản trị viên/tester của app), app phải ở chế độ <b>Live</b> và quyền <code>pages_messaging</code> phải được Facebook duyệt <b>Advanced Access</b>.</li>
+      </ol>
+      <p class="muted">Xem thêm hướng dẫn chi tiết trong file README.</p>
+    </div>
+
+    <div class="card card-warn">
+      <h2>Quy định nhắn tin của Facebook</h2>
+      <ul class="bullets">
+        <li><b>Khung 24 giờ:</b> page chỉ được nhắn tin thường cho người đã nhắn page trong vòng 24 giờ qua. Quá 24 giờ, Facebook sẽ từ chối tin.</li>
+        <li><b>Thẻ tin (message tag):</b> ngoài 24 giờ chỉ được gửi thông báo không mang tính quảng cáo, như nhắc lịch hẹn đã đặt, cập nhật đơn hàng, cập nhật tài khoản.</li>
+        <li><b>Không spam:</b> gửi khuyến mãi bằng thẻ tin, hoặc gửi quá dày, có thể khiến page bị khoá tính năng nhắn tin.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2. NGƯỜI NHẬN ============ -->
+  <section class="panel" id="tab-recipients" role="tabpanel" aria-labelledby="tabbtn-recipients" hidden>
+    <div class="card">
+      <h2>Hội thoại của Fanpage</h2>
+      <div class="row wrap">
+        <label class="field grow">
+          <span>Lấy hội thoại có hoạt động trong</span>
+          <select id="rangeSelect">
+            <option value="1">1 ngày qua</option>
+            <option value="7" selected>7 ngày qua</option>
+            <option value="30">30 ngày qua</option>
+            <option value="90">90 ngày qua</option>
+            <option value="0">Tất cả</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-primary self-end" id="loadBtn">Tải hội thoại</button>
+      </div>
+      <p class="status" id="loadStatus" role="status"></p>
+    </div>
+
+    <div class="card">
+      <div class="row wrap">
+        <label class="field grow">
+          <span>Tìm theo tên</span>
+          <input type="search" id="searchInput" placeholder="Nhập tên khách…">
+        </label>
+        <label class="field grow">
+          <span>Lọc</span>
+          <select id="filterSelect">
+            <option value="w24" selected>Nhắn page trong 24 giờ (gửi được ngay)</option>
+            <option value="w7">Nhắn page từ 24 giờ đến 7 ngày</option>
+            <option value="old">Nhắn page quá 7 ngày</option>
+            <option value="unread">Chưa đọc</option>
+            <option value="all">Tất cả</option>
+          </select>
+        </label>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="hideSent" checked>
+        <span>Ẩn người đã nhận tin từ app trong 24 giờ qua</span>
+      </label>
+      <div class="row wrap between">
+        <p class="summary" id="listSummary">Chưa tải hội thoại.</p>
+        <div class="row">
+          <button type="button" class="btn btn-ghost btn-sm" id="selectAllBtn">Chọn tất cả</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="selectNoneBtn">Bỏ chọn</button>
+        </div>
+      </div>
+      <ul class="conv-list" id="convList"></ul>
+      <p class="empty" id="convEmpty">Bấm “Tải hội thoại” để lấy danh sách người đã nhắn tin cho page.</p>
+      <div class="sticky-next">
+        <button type="button" class="btn btn-primary block" id="toComposeBtn">Tiếp: soạn tin cho <span id="selCountBtn">0</span> người</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. SOẠN & GỬI ============ -->
+  <section class="panel" id="tab-compose" role="tabpanel" aria-labelledby="tabbtn-compose" hidden>
+    <div class="card">
+      <h2>Nội dung tin nhắn</h2>
+      <div class="row wrap">
+        <label class="field grow">
+          <span>Mẫu đã lưu</span>
+          <select id="tplSelect"><option value="">(Chưa chọn mẫu)</option></select>
+        </label>
+        <div class="row self-end">
+          <button type="button" class="btn btn-ghost btn-sm" id="saveTplBtn">Lưu mẫu</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="delTplBtn">Xoá mẫu</button>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Tin nhắn <small class="muted" id="charCount">0/2000</small></span>
+        <textarea id="msgText" rows="7" maxlength="2000" placeholder="{Chào|Xin chào} {ten_goi}, cảm ơn bạn đã nhắn tin cho {page}…"></textarea>
+      </label>
+      <div class="chips" aria-label="Chèn biến">
+        <button type="button" class="chip" data-insert="{ten}">{ten} tên đầy đủ</button>
+        <button type="button" class="chip" data-insert="{ten_goi}">{ten_goi} tên gọi</button>
+        <button type="button" class="chip" data-insert="{page}">{page} tên page</button>
+        <button type="button" class="chip" data-insert="{Chào|Xin chào}">{A|B} câu ngẫu nhiên</button>
+      </div>
+      <p class="muted small"><code>{ten_goi}</code> lấy chữ cuối của tên (Nguyễn Văn An → An). <code>{Chào|Xin chào}</code> chọn ngẫu nhiên một phương án cho mỗi người để tin không giống hệt nhau.</p>
+
+      <label class="field">
+        <span>Ảnh đính kèm (không bắt buộc), dán link ảnh công khai https://…</span>
+        <input type="url" id="imageUrl" placeholder="https://example.com/anh.jpg" spellcheck="false">
+      </label>
+
+      <div class="preview">
+        <div class="preview-head">
+          <span>Xem trước với <b id="previewName">người nhận đầu tiên</b></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="previewBtn">Đổi ngẫu nhiên</button>
+        </div>
+        <div class="bubble" id="previewBubble">(Chưa có nội dung)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Cách gửi</h2>
+      <label class="field">
+        <span>Loại tin</span>
+        <select id="sendMode">
+          <option value="RESPONSE">Tin thường (người nhận đã nhắn page trong 24 giờ)</option>
+          <option value="TAG:CONFIRMED_EVENT_UPDATE">Thẻ tin: nhắc lịch hẹn / sự kiện khách đã đăng ký</option>
+          <option value="TAG:POST_PURCHASE_UPDATE">Thẻ tin: cập nhật đơn hàng khách đã mua</option>
+          <option value="TAG:ACCOUNT_UPDATE">Thẻ tin: cập nhật tài khoản / hồ sơ</option>
+          <option value="TAG:HUMAN_AGENT">Thẻ tin: nhân viên trả lời (trong 7 ngày, cần quyền riêng)</option>
+        </select>
+      </label>
+      <p class="note" id="modeNote"></p>
+
+      <div class="row wrap">
+        <label class="field grow">
+          <span>Chờ giữa 2 tin, ít nhất (giây)</span>
+          <input type="number" id="delayMin" min="1" max="600" value="4" inputmode="numeric">
+        </label>
+        <label class="field grow">
+          <span>Nhiều nhất (giây)</span>
+          <input type="number" id="delayMax" min="1" max="600" value="8" inputmode="numeric">
+        </label>
+      </div>
+      <p class="muted small">Gửi chậm và có khoảng nghỉ ngẫu nhiên giúp page không bị Facebook coi là spam. Trên điện thoại, giữ màn hình mở trong lúc gửi.</p>
+    </div>
+
+    <div class="card">
+      <h2>Gửi</h2>
+      <p class="summary" id="sendSummary">Chưa chọn người nhận.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary btn-lg" id="sendBtn">Bắt đầu gửi</button>
+        <button type="button" class="btn btn-danger btn-lg" id="stopBtn" hidden>Dừng</button>
+      </div>
+      <div class="progress" id="progressWrap" hidden>
+        <div class="bar"><div class="fill" id="progressFill"></div></div>
+        <p class="status" id="progressText" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NHẬT KÝ ============ -->
+  <section class="panel" id="tab-log" role="tabpanel" aria-labelledby="tabbtn-log" hidden>
+    <div class="card">
+      <h2>Nhật ký gửi</h2>
+      <div class="row wrap">
+        <button type="button" class="btn btn-ghost btn-sm" id="exportBtn">Xuất CSV</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="clearLogBtn">Xoá nhật ký</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="clearHistBtn">Xoá đánh dấu “đã gửi”</button>
+      </div>
+      <p class="summary" id="logSummary"></p>
+      <ul class="log-list" id="logList"></ul>
+      <p class="empty" id="logEmpty">Chưa có tin nào được gửi.</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="confirmDlg">
+  <h2 id="confirmTitle">Xác nhận</h2>
+  <div id="confirmBody"></div>
+  <div class="actions end">
+    <button type="button" class="btn btn-ghost" id="confirmCancel">Huỷ</button>
+    <button type="button" class="btn btn-primary" id="confirmOk">Đồng ý</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
