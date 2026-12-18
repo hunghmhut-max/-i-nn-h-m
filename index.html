@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Fruit Stall Sort</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#ffe9d6;color:#4a2c1a;overflow:hidden}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;background:linear-gradient(#fff3e6,#ffd9b8)}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:700}
+.pill{background:#fff;border-radius:20px;padding:6px 12px;box-shadow:0 2px 0 #e8b98f}
+#mascot{padding:0 14px;min-height:46px;display:flex;align-items:center;gap:8px;font-size:14px}
+#mascot .face{font-size:30px}
+#mascot .say{background:#fff;border-radius:14px;padding:6px 10px;box-shadow:0 2px 0 #e8b98f}
+#board{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:18px 14px;padding:10px 12px}
+.tube{width:46px;height:176px;border:3px solid #b9855c;border-top:none;border-radius:0 0 24px 24px;background:rgba(255,255,255,.55);display:flex;flex-direction:column-reverse;justify-content:flex-start;padding:4px 3px;gap:3px;transition:transform .15s}
+.tube.sel{transform:translateY(-14px)}
+.tube.done{border-color:#4caf50;background:rgba(200,255,200,.6)}
+.it{height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.bar{display:flex;gap:8px;justify-content:center;padding:8px 10px}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:10px 12px;background:#ff8a3d;color:#fff;box-shadow:0 3px 0 #c9621c;cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #c9621c}
+button.alt{background:#7a5cff;box-shadow:0 3px 0 #4b36b8}
+button.ghost{background:#fff;color:#4a2c1a;box-shadow:0 3px 0 #e8b98f}
+button:disabled{opacity:.45}
+#banner{height:50px;background:#ddd;color:#777;display:flex;align-items:center;justify-content:center;font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(40,20,10,.55);display:none;align-items:center;justify-content:center;z-index:5}
+.modal.show{display:flex}
+.card{background:#fff8f0;border-radius:20px;padding:20px;width:min(360px,92vw);text-align:center;max-height:86vh;overflow:auto}
+.card h2{margin:0 0 8px}
+.big{font-size:64px;margin:6px 0}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.shopi{background:#fff;border-radius:14px;padding:8px;box-shadow:0 2px 0 #e8b98f}
+.shopi .e{font-size:34px}
+#shelf{min-height:70px;background:#e8b98f;border-radius:12px;padding:8px;font-size:30px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="pill" id="lvl">Level 1</div>
+    <div class="pill" id="coins">🪙 0</div>
+    <button class="ghost" id="stallBtn">🏠 Stall</button>
+  </header>
+  <div id="mascot"><span class="face">🐼</span><span class="say" id="say">Let's sort!</span></div>
+  <div id="board"></div>
+  <div class="bar">
+    <button class="ghost" id="undo">↩ Undo</button>
+    <button class="alt" id="hint">💡 Hint 🎬</button>
+    <button class="alt" id="addt">➕ Cup 🎬</button>
+    <button class="ghost" id="restart">🔄</button>
+  </div>
+  <div id="banner">[Banner ad placeholder – replace with AdMob banner]</div>
+</div>
+
+<div class="modal" id="mWin"><div class="card">
+  <h2>Level complete!</h2>
+  <div class="big" id="dish">🍧</div>
+  <div id="dishTxt"></div>
+  <div class="row">
+    <button id="sell">Sell +0 🪙</button>
+    <button class="alt" id="sell2">x2 🎬</button>
+  </div>
+</div></div>
+
+<div class="modal" id="mStall"><div class="card">
+  <h2>My stall</h2>
+  <div id="shelf"></div>
+  <div class="shop" id="shop"></div>
+  <div class="row">
+    <button class="alt" id="noAds">Remove ads (IAP)</button>
+    <button class="alt" id="coinPack">+500 🪙 (IAP)</button>
+    <button class="ghost" id="closeStall">Close</button>
+  </div>
+</div></div>
+
+<div class="modal" id="mAd"><div class="card">
+  <h2 id="adTitle">Ad</h2>
+  <div class="big">📺</div>
+  <div id="adTxt">Test ad…</div>
+  <div class="row"><button id="adClose" disabled>Wait…</button></div>
+</div></div>
+
+<script>
+'use strict';
+const CAP = 4;
+const FRUITS = [
+  ['🍓','#ff6b81'],['🍋','#ffd93d'],['🍇','#9b6bff'],['🥝','#7ed957'],
+  ['🍊','#ff9f43'],['🫐','#4d7cff'],['🍒','#d63031'],['🥥','#c8a67a'],['🍑','#ffb3a7'],['🍈','#a8e6a1']
+];
+const DISHES = ['🍧','🍨','🍹','🥤','🍰','🧁','🍮','🍡','🍦','🍩'];
+const SHOP = [
+  {e:'🪴',n:'Plant',p:30},{e:'🏮',n:'Lantern',p:50},{e:'🎏',n:'Flag',p:60},
+  {e:'🪑',n:'Stool',p:80},{e:'☂️',n:'Umbrella',p:100},{e:'🛒',n:'Cart',p:140},
+  {e:'🎵',n:'Radio',p:180},{e:'🐠',n:'Fish tank',p:220},{e:'🖼️',n:'Painting',p:300}
+];
+const SAYS = ['You can do it!','Nice move!','Almost there!','Fresh fruit, fresh mind.','Take your time 🍋','Stuck? Try a hint!'];
+
+// ---------- save ----------
+const SAVE_KEY = 'fruit-stall-sort-v1';
+let save = Object.assign({level:1,coins:0,owned:[],noAds:false}, JSON.parse(localStorage.getItem(SAVE_KEY)||'{}'));
+const persist = () => localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+
+// ---------- sound ----------
+let actx;
+function beep(f, d=0.08, type='sine'){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = f; g.gain.value = 0.08;
+    o.connect(g); g.connect(actx.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + d);
+    o.stop(actx.currentTime + d);
+  }catch(e){}
+}
+
+// ---------- ads (mock). Replace the bodies with AdMob calls in the native wrapper ----------
+const Ads = {
+  _show(title, txt, secs, cb){
+    const m = document.getElementById('mAd'), b = document.getElementById('adClose');
+    document.getElementById('adTitle').textContent = title;
+    document.getElementById('adTxt').textContent = txt;
+    m.classList.add('show'); b.disabled = true;
+    let s = secs; b.textContent = 'Wait ' + s + 's';
+    const t = setInterval(()=>{ s--; if(s<=0){clearInterval(t); b.disabled=false; b.textContent='Close ✕';} else b.textContent='Wait '+s+'s'; },1000);
+    b.onclick = () => { m.classList.remove('show'); cb && cb(); };
+  },
+  rewarded(cb){ // cb only when the player watched to the end
+    if (window.__fastAds) return cb();
+    this._show('Rewarded ad (test)', 'Watch to earn your reward.', 3, cb);
+  },
+  interstitial(cb){
+    if (save.noAds) return cb();
+    if (window.__fastAds) return cb();
+    this._show('Interstitial ad (test)', 'Shown every 3 levels.', 3, cb);
+  }
+};
+
+// ---------- level generation (always solvable: scrambled by reverse moves) ----------
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function isSolved(ts){ return ts.every(t => t.length===0 || (t.length===CAP && t.every(x=>x===t[0]))); }
+function genLevel(lv){
+  const n = Math.min(3 + Math.floor((lv-1)/2), FRUITS.length);
+  for (let attempt=0; attempt<20; attempt++){
+    const r = rng(lv*7919 + attempt*104729);
+    const ts = [];
+    for (let i=0;i<n;i++) ts.push(Array(CAP).fill(i));
+    ts.push([],[]);
+    const steps = 30 + lv*6 + n*10;
+    for (let s=0; s<steps; s++){
+      const from = Math.floor(r()*ts.length), to = Math.floor(r()*ts.length);
+      if (from===to || !ts[from].length || ts[to].length>=CAP) continue;
+      const c = ts[from][ts[from].length-1];
+      const rest = ts[from].length>1 ? ts[from][ts[from].length-2] : c;
+      if (rest!==c && ts[from].length>1) { /* forward move to->from must be legal: need from top == c after removal */ continue; }
+      ts[to].push(ts[from].pop());
+    }
+    if (!isSolved(ts)) return ts;
+  }
+  return null;
+}
+
+// ---------- state ----------
+let tubes, history, sel = null, extraTubes = 0, busy = false;
+function startLevel(){
+  tubes = genLevel(save.level); history = []; sel = null; extraTubes = 0;
+  document.getElementById('lvl').textContent = 'Level ' + save.level;
+  say(SAYS[Math.floor(Math.random()*SAYS.length)]);
+  render();
+}
+function say(t){ document.getElementById('say').textContent = t; }
+function updateCoins(){ document.getElementById('coins').textContent = '🪙 ' + save.coins; }
+
+function render(){
+  const b = document.getElementById('board'); b.innerHTML = '';
+  tubes.forEach((t,i)=>{
+    const d = document.createElement('div');
+    d.className = 'tube' + (sel===i?' sel':'') + (t.length===CAP && t.every(x=>x===t[0])?' done':'');
+    t.forEach(c=>{
+      const it = document.createElement('div'); it.className='it';
+      it.style.background = FRUITS[c][1]; it.textContent = FRUITS[c][0];
+      d.appendChild(it);
+    });
+    d.onclick = () => tap(i);
+    b.appendChild(d);
+  });
+  updateCoins();
+}
+
+function canMove(from,to){
+  if (from===to) return 0;
+  const a = tubes[from], b = tubes[to];
+  if (!a.length || b.length>=CAP) return 0;
+  const c = a[a.length-1];
+  if (b.length && b[b.length-1]!==c) return 0;
+  let run = 0; for (let i=a.length-1;i>=0 && a[i]===c;i--) run++;
+  return Math.min(run, CAP-b.length);
+}
+function tap(i){
+  if (busy) return;
+  if (sel===null){ if (tubes[i].length){ sel=i; beep(500,.05); render(); } return; }
+  if (sel===i){ sel=null; render(); return; }
+  const k = canMove(sel,i);
+  if (!k){ if (tubes[i].length){ sel=i; beep(500,.05);} else sel=null; render(); return; }
+  history.push(JSON.stringify(tubes));
+  for (let j=0;j<k;j++) tubes[i].push(tubes[sel].pop());
+  sel = null; beep(660,.08); render();
+  if (isSolved(tubes)) win();
+}
+
+document.getElementById('undo').onclick = () => {
+  if (!history.length || busy) return;
+  tubes = JSON.parse(history.pop()); sel=null; render();
+};
+document.getElementById('restart').onclick = () => { if (!busy) startLevel(); };
+document.getElementById('addt').onclick = () => {
+  if (busy || extraTubes>=2) return;
+  Ads.rewarded(()=>{ tubes.push([]); extraTubes++; render(); });
+};
+
+// ---------- hint: BFS solver ----------
+function solve(start){
+  const key = ts => ts.map(t=>t.join('')).sort().join('|');
+  const seen = new Set([key(start)]);
+  let q = [{ts:start, first:null}], nodes = 0;
+  while (q.length && nodes < 40000){
+    const next = [];
+    for (const {ts, first} of q){
+      for (let f=0; f<ts.length; f++) for (let t=0; t<ts.length; t++){
+        if (f===t || !ts[f].length || ts[t].length>=CAP) continue;
+        const c = ts[f][ts[f].length-1];
+        if (ts[t].length && ts[t][ts[t].length-1]!==c) continue;
+        if (!ts[t].length && ts[f].every(x=>x===c)) continue; // pointless
+        const nt = ts.map(x=>x.slice());
+        let run=0; for (let i=nt[f].length-1;i>=0&&nt[f][i]===c;i--) run++;
+        const k = Math.min(run, CAP-nt[t].length);
+        for (let j=0;j<k;j++) nt[t].push(nt[f].pop());
+        const kk = key(nt); if (seen.has(kk)) continue; seen.add(kk); nodes++;
+        const fm = first || [f,t];
+        if (isSolved(nt)) return fm;
+        next.push({ts:nt, first:fm});
+      }
+    }
+    q = next;
+  }
+  return null;
+}
+document.getElementById('hint').onclick = () => {
+  if (busy) return;
+  Ads.rewarded(()=>{
+    const m = solve(tubes);
+    if (!m){ say('Hmm, tricky! Try undo or add a cup.'); return; }
+    sel = m[0]; render(); say('Move this one →');
+    const tb = document.querySelectorAll('.tube')[m[1]];
+    tb.style.outline = '3px dashed #7a5cff';
+  });
+};
+
+// ---------- win ----------
+let winCoins = 0;
+function win(){
+  busy = true; beep(880,.15); setTimeout(()=>beep(1100,.2),150);
+  const dish = DISHES[(save.level-1) % DISHES.length];
+  winCoins = 10 + tubes.length*3;
+  document.getElementById('dish').textContent = dish;
+  document.getElementById('dishTxt').textContent = 'You made a dish for your stall!';
+  document.getElementById('sell').textContent = 'Sell +' + winCoins + ' 🪙';
+  document.getElementById('mWin').classList.add('show');
+}
+function nextLevel(mult){
+  save.coins += winCoins*mult; save.level++; persist();
+  document.getElementById('mWin').classList.remove('show');
+  const go = () => { busy=false; startLevel(); };
+  if (save.level % 3 === 1) Ads.interstitial(go); else go();
+}
+document.getElementById('sell').onclick = () => nextLevel(1);
+document.getElementById('sell2').onclick = () => Ads.rewarded(()=>nextLevel(2));
+
+// ---------- stall / shop ----------
+function renderStall(){
+  document.getElementById('shelf').textContent = save.owned.length ? save.owned.map(i=>SHOP[i].e).join(' ') : 'Empty stall. Buy something!';
+  const s = document.getElementById('shop'); s.innerHTML='';
+  SHOP.forEach((it,i)=>{
+    const d = document.createElement('div'); d.className='shopi';
+    const owned = save.owned.includes(i);
+    d.innerHTML = '<div class="e">'+it.e+'</div><div>'+it.n+'</div>';
+    const b = document.createElement('button'); b.textContent = owned?'Owned':('🪙 '+it.p);
+    b.disabled = owned || save.coins<it.p;
+    b.onclick = () => { save.coins -= it.p; save.owned.push(i); persist(); renderStall(); updateCoins(); beep(990,.1); };
+    d.appendChild(b); s.appendChild(d);
+  });
+}
+document.getElementById('stallBtn').onclick = () => { renderStall(); document.getElementById('mStall').classList.add('show'); };
+document.getElementById('closeStall').onclick = () => document.getElementById('mStall').classList.remove('show');
+// IAP placeholders: wire to Google Play Billing / StoreKit in the native wrapper
+document.getElementById('noAds').onclick = () => { save.noAds = true; persist(); document.getElementById('banner').style.display='none'; alert('Ads removed (test purchase).'); };
+document.getElementById('coinPack').onclick = () => { save.coins += 500; persist(); renderStall(); updateCoins(); };
+if (save.noAds) document.getElementById('banner').style.display='none';
+
+startLevel();
+</script>
+</body>
+</html>
