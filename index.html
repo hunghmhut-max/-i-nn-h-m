@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM phòng khám</title>
+<meta name="claude:search" content="Ứng dụng CRM cho phòng khám đa khoa: hồ sơ khách hàng, thông tin liên hệ, lịch sử tương tác, cơ hội bán hàng trên bảng kéo thả theo giai đoạn và lịch chăm sóc sắp tới, kèm dashboard thống kê. Người dùng tìm kiếm, lọc theo trạng thái, thêm, sửa, xoá hồ sơ và đánh dấu hoàn thành lịch chăm sóc. Giao diện trắng đen kiểu bảng giờ tàu với chữ số lớn và điểm nhấn đỏ. Còn gọi là phần mềm quản lý bệnh nhân, CRM y tế, sales pipeline, kanban.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<claude-header id="top">
+  <a class="brand" href="#tong-quan">CRM phòng khám</a>
+  <nav id="nav" class="scroll" aria-label="Chức năng">
+    <a href="#tong-quan" data-v="tong-quan">Tổng quan</a>
+    <a href="#khach-hang" data-v="khach-hang">Khách hàng <span class="n" id="n-kh"></span></a>
+    <a href="#co-hoi" data-v="co-hoi">Cơ hội <span class="n" id="n-ch"></span></a>
+    <a href="#cham-soc" data-v="cham-soc">Lịch chăm sóc <span class="n hot" id="n-cs"></span></a>
+  </nav>
+  <button type="button" class="pri w" data-act="kh-new">Thêm khách hàng</button>
+</claude-header>
+
+<div id="banner" class="banner" role="status" hidden></div>
+
+<main>
+  <section id="v-tong-quan" class="view" aria-labelledby="h-tq">
+    <div class="head">
+      <p class="kicker" id="tq-date"></p>
+      <h1 id="h-tq">Tổng quan</h1>
+    </div>
+    <div id="tq"><p class="loading">Đang tải dữ liệu…</p></div>
+  </section>
+
+  <section id="v-khach-hang" class="view" aria-labelledby="h-kh" hidden>
+    <div class="head">
+      <h1 id="h-kh">Khách hàng</h1>
+      <p class="sub" id="kh-sub"></p>
+    </div>
+    <div class="tools">
+      <input type="search" id="q-kh" class="q" placeholder="Tìm tên, số điện thoại, mã KH, email, nhãn…" aria-label="Tìm khách hàng" autocomplete="off">
+      <select id="f-src" aria-label="Lọc theo nguồn"></select>
+      <select id="f-grp" aria-label="Lọc theo nhóm"></select>
+      <select id="f-own" aria-label="Lọc theo nhân viên phụ trách"></select>
+      <select id="f-sort" aria-label="Sắp xếp"></select>
+      <button type="button" class="ghost" data-act="kh-copy">Sao chép bảng</button>
+      <button type="button" class="pri w" data-act="kh-new">Thêm khách hàng</button>
+    </div>
+    <div class="chips scroll" id="st-kh" role="group" aria-label="Lọc theo trạng thái"></div>
+    <div class="tablewrap">
+      <table class="stack" id="kh-table">
+        <thead><tr><th>Khách hàng</th><th>Trạng thái</th><th>Nguồn</th><th>Phụ trách</th><th>Tương tác gần nhất</th><th>Chăm sóc kế tiếp</th><th><span class="vh">Thao tác</span></th></tr></thead>
+        <tbody id="kh-body"></tbody>
+      </table>
+    </div>
+    <div id="kh-more" class="more"></div>
+  </section>
+
+  <section id="v-co-hoi" class="view" aria-labelledby="h-ch" hidden>
+    <div class="head">
+      <h1 id="h-ch">Cơ hội bán hàng</h1>
+      <p class="sub" id="ch-sub"></p>
+    </div>
+    <div class="tools">
+      <input type="search" id="q-ch" class="q" placeholder="Tìm cơ hội, khách hàng, ghi chú…" aria-label="Tìm cơ hội" autocomplete="off">
+      <select id="f-ch-own" aria-label="Lọc theo nhân viên phụ trách"></select>
+      <select id="f-ch-spec" aria-label="Lọc theo chuyên khoa"></select>
+      <button type="button" class="pri w" data-act="ch-new">Thêm cơ hội</button>
+    </div>
+    <div class="board scroll" id="board"></div>
+    <p class="hint w">Kéo thả thẻ giữa các cột, hoặc dùng nút ‹ › trên thẻ để chuyển giai đoạn. Cột Thành công và Thất bại hiện các cơ hội đóng trong 60 ngày qua.</p>
+  </section>
+
+  <section id="v-cham-soc" class="view" aria-labelledby="h-cs" hidden>
+    <div class="head">
+      <h1 id="h-cs">Lịch chăm sóc</h1>
+      <p class="sub" id="cs-sub"></p>
+    </div>
+    <div class="tools">
+      <input type="search" id="q-cs" class="q" placeholder="Tìm khách hàng, nội dung, người phụ trách…" aria-label="Tìm lịch chăm sóc" autocomplete="off">
+      <select id="f-cs-st" aria-label="Lọc theo tình trạng"></select>
+      <select id="f-cs-type" aria-label="Lọc theo loại chăm sóc"></select>
+      <select id="f-cs-own" aria-label="Lọc theo người thực hiện"></select>
+      <button type="button" class="pri w" data-act="cs-new">Thêm lịch chăm sóc</button>
+    </div>
+    <div id="cs-list"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p id="store-info"></p>
+  <div class="foot-acts">
+    <button type="button" class="ghost sm w" data-act="demo-load" id="b-demo" hidden>Tải dữ liệu mẫu</button>
+    <button type="button" class="ghost sm w" data-act="demo-clear" id="b-demo-x" hidden>Xoá dữ liệu mẫu</button>
+    <button type="button" class="ghost sm" data-act="bk-copy">Sao chép bản sao lưu</button>
+    <button type="button" class="ghost sm w" data-act="bk-import">Nhập dữ liệu</button>
+  </div>
+</footer>
+
+<div id="scrim" hidden></div>
+<aside id="drawer" aria-label="Hồ sơ khách hàng" tabindex="-1" hidden><div id="dr"></div></aside>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <form id="dlg-f" novalidate>
+    <h2 id="dlg-t"></h2>
+    <div id="dlg-b"></div>
+    <p class="err" id="dlg-e" role="alert"></p>
+    <div class="dlg-acts" id="dlg-a"></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="tip" role="tooltip" hidden></div>
+
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
