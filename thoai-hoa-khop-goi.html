@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi" class="theme-light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thoái hóa khớp gối</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>/* html-to-image 1.11.11, MIT */
+!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t="undefined"!=typeof globalThis?globalThis:t||self).htmlToImage={})}(this,(function(t){"use strict";function e(t,e,n,r){return new(n||(n=Promise))((function(i,o){function u(t){try{a(r.next(t))}catch(t){o(t)}}function c(t){try{a(r.throw(t))}catch(t){o(t)}}function a(t){var e;t.done?i(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(u,c)}a((r=r.apply(t,e||[])).next())}))}function n(t,e){var n,r,i,o,u={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]};return o={next:c(0),throw:c(1),return:c(2)},"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function c(c){return function(a){return function(c){if(n)throw new TypeError("Generator is already executing.");for(;o&&(o=0,c[0]&&(u=0)),u;)try{if(n=1,r&&(i=2&c[0]?r.return:c[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,c[1])).done)return i;switch(r=0,i&&(c=[2&c[0],i.value]),c[0]){case 0:case 1:i=c;break;case 4:return u.label++,{value:c[1],done:!1};case 5:u.label++,r=c[1],c=[0];continue;case 7:c=u.ops.pop(),u.trys.pop();continue;default:if(!(i=u.trys,(i=i.length>0&&i[i.length-1])||6!==c[0]&&2!==c[0])){u=0;continue}if(3===c[0]&&(!i||c[1]>i[0]&&c[1]<i[3])){u.label=c[1];break}if(6===c[0]&&u.label<i[1]){u.label=i[1],i=c;break}if(i&&u.label<i[2]){u.label=i[2],u.ops.push(c);break}i[2]&&u.ops.pop(),u.trys.pop();continue}c=e.call(t,u)}catch(t){c=[6,t],r=0}finally{n=i=0}if(5&c[0])throw c[1];return{value:c[0]?c[1]:void 0,done:!0}}([c,a])}}}var r,i=(r=0,function(){return r+=1,"u".concat("0000".concat((Math.random()*Math.pow(36,4)<<0).toString(36)).slice(-4)).concat(r)});function o(t){for(var e=[],n=0,r=t.length;n<r;n++)e.push(t[n]);return e}function u(t,e){var n=(t.ownerDocument.defaultView||window).getComputedStyle(t).getPropertyValue(e);return n?parseFloat(n.replace("px","")):0}function c(t,e){void 0===e&&(e={});var n,r,i,o=e.width||(r=u(n=t,"border-left-width"),i=u(n,"border-right-width"),n.clientWidth+r+i),c=e.height||function(t){var e=u(t,"border-top-width"),n=u(t,"border-bottom-width");return t.clientHeight+e+n}(t);return{width:o,height:c}}var a=16384;function s(t,e){return void 0===e&&(e={}),t.toBlob?new Promise((function(n){t.toBlob(n,e.type?e.type:"image/png",e.quality?e.quality:1)})):new Promise((function(n){for(var r=window.atob(t.toDataURL(e.type?e.type:void 0,e.quality?e.quality:void 0).split(",")[1]),i=r.length,o=new Uint8Array(i),u=0;u<i;u+=1)o[u]=r.charCodeAt(u);n(new Blob([o],{type:e.type?e.type:"image/png"}))}))}function l(t){return new Promise((function(e,n){var r=new Image;r.decode=function(){return e(r)},r.onload=function(){return e(r)},r.onerror=n,r.crossOrigin="anonymous",r.decoding="async",r.src=t}))}function f(t){return e(this,void 0,void 0,(function(){return n(this,(function(e){return[2,Promise.resolve().then((function(){return(new XMLSerializer).serializeToString(t)})).then(encodeURIComponent).then((function(t){return"data:image/svg+xml;charset=utf-8,".concat(t)}))]}))}))}function h(t,r,i){return e(this,void 0,void 0,(function(){var e,o,u;return n(this,(function(n){return e="http://www.w3.org/2000/svg",o=document.createElementNS(e,"svg"),u=document.createElementNS(e,"foreignObject"),o.setAttribute("width","".concat(r)),o.setAttribute("height","".concat(i)),o.setAttribute("viewBox","0 0 ".concat(r," ").concat(i)),u.setAttribute("width","100%"),u.setAttribute("height","100%"),u.setAttribute("x","0"),u.setAttribute("y","0"),u.setAttribute("externalResourcesRequired","true"),o.appendChild(u),u.appendChild(t),[2,f(o)]}))}))}var d=function(t,e){if(t instanceof e)return!0;var n=Object.getPrototypeOf(t);return null!==n&&(n.constructor.name===e.name||d(n,e))};function v(t,e,n){var r=".".concat(t,":").concat(e),i=n.cssText?function(t){var e=t.getPropertyValue("content");return"".concat(t.cssText," content: '").concat(e.replace(/'|"/g,""),"';")}(n):function(t){return o(t).map((function(e){var n=t.getPropertyValue(e),r=t.getPropertyPriority(e);return"".concat(e,": ").concat(n).concat(r?" !important":"",";")})).join(" ")}(n);return document.createTextNode("".concat(r,"{").concat(i,"}"))}function p(t,e,n){var r=window.getComputedStyle(t,n),o=r.getPropertyValue("content");if(""!==o&&"none"!==o){var u=i();try{e.className="".concat(e.className," ").concat(u)}catch(t){return}var c=document.createElement("style");c.appendChild(v(u,n,r)),e.appendChild(c)}}var g="application/font-woff",m="image/jpeg",w={woff:g,woff2:g,ttf:"application/font-truetype",eot:"application/vnd.ms-fontobject",png:"image/png",jpg:m,jpeg:m,gif:"image/gif",tiff:"image/tiff",svg:"image/svg+xml",webp:"image/webp"};function b(t){var e=function(t){var e=/\.([^./]*?)$/g.exec(t);return e?e[1]:""}(t).toLowerCase();return w[e]||""}function y(t){return-1!==t.search(/^(data:)/)}function x(t,e){return"data:".concat(e,";base64,").concat(t)}function S(t,r,i){return e(this,void 0,void 0,(function(){var e,o;return n(this,(function(n){switch(n.label){case 0:return[4,fetch(t,r)];case 1:if(404===(e=n.sent()).status)throw new Error('Resource "'.concat(e.url,'" not found'));return[4,e.blob()];case 2:return o=n.sent(),[2,new Promise((function(t,n){var r=new FileReader;r.onerror=n,r.onloadend=function(){try{t(i({res:e,result:r.result}))}catch(t){n(t)}},r.readAsDataURL(o)}))]}}))}))}var E={};function C(t,r,i){return e(this,void 0,void 0,(function(){var e,o,u,c,a;return n(this,(function(n){switch(n.label){case 0:if(e=function(t,e,n){var r=t.replace(/\?.*/,"");return n&&(r=t),/ttf|otf|eot|woff2?/i.test(r)&&(r=r.replace(/.*\//,"")),e?"[".concat(e,"]").concat(r):r}(t,r,i.includeQueryParams),null!=E[e])return[2,E[e]];i.cacheBust&&(t+=(/\?/.test(t)?"&":"?")+(new Date).getTime()),n.label=1;case 1:return n.trys.push([1,3,,4]),[4,S(t,i.fetchRequestInit,(function(t){var e=t.res,n=t.result;return r||(r=e.headers.get("Content-Type")||""),function(t){return t.split(/,/)[1]}(n)}))];case 2:return u=n.sent(),o=x(u,r),[3,4];case 3:return c=n.sent(),o=i.imagePlaceholder||"",a="Failed to fetch resource: ".concat(t),c&&(a="string"==typeof c?c:c.message),a&&console.warn(a),[3,4];case 4:return E[e]=o,[2,o]}}))}))}function P(t){return e(this,void 0,void 0,(function(){var e;return n(this,(function(n){return"data:,"===(e=t.toDataURL())?[2,t.cloneNode(!1)]:[2,l(e)]}))}))}function R(t,r){return e(this,void 0,void 0,(function(){var e,i,o,u;return n(this,(function(n){switch(n.label){case 0:return t.currentSrc?(e=document.createElement("canvas"),i=e.getContext("2d"),e.width=t.clientWidth,e.height=t.clientHeight,null==i||i.drawImage(t,0,0,e.width,e.height),[2,l(e.toDataURL())]):(o=t.poster,u=b(o),[4,C(o,u,r)]);case 1:return[2,l(n.sent())]}}))}))}function T(t){var r;return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return e.trys.push([0,3,,4]),(null===(r=null==t?void 0:t.contentDocument)||void 0===r?void 0:r.body)?[4,L(t.contentDocument.body,{},!0)]:[3,2];case 1:return[2,e.sent()];case 2:return[3,4];case 3:return e.sent(),[3,4];case 4:return[2,t.cloneNode(!1)]}}))}))}function A(t,e){return d(e,Element)&&(function(t,e){var n=e.style;if(n){var r=window.getComputedStyle(t);r.cssText?(n.cssText=r.cssText,n.transformOrigin=r.transformOrigin):o(r).forEach((function(i){var o=r.getPropertyValue(i);if("font-size"===i&&o.endsWith("px")){var u=Math.floor(parseFloat(o.substring(0,o.length-2)))-.1;o="".concat(u,"px")}d(t,HTMLIFrameElement)&&"display"===i&&"inline"===o&&(o="block"),"d"===i&&e.getAttribute("d")&&(o="path(".concat(e.getAttribute("d"),")")),n.setProperty(i,o,r.getPropertyPriority(i))}))}}(t,e),function(t,e){p(t,e,":before"),p(t,e,":after")}(t,e),function(t,e){d(t,HTMLTextAreaElement)&&(e.innerHTML=t.value),d(t,HTMLInputElement)&&e.setAttribute("value",t.value)}(t,e),function(t,e){if(d(t,HTMLSelectElement)){var n=e,r=Array.from(n.children).find((function(e){return t.value===e.getAttribute("value")}));r&&r.setAttribute("selected","")}}(t,e)),e}function L(t,r,i){return e(this,void 0,void 0,(function(){return n(this,(function(u){return i||!r.filter||r.filter(t)?[2,Promise.resolve(t).then((function(t){return function(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){return d(t,HTMLCanvasElement)?[2,P(t)]:d(t,HTMLVideoElement)?[2,R(t,r)]:d(t,HTMLIFrameElement)?[2,T(t)]:[2,t.cloneNode(!1)]}))}))}(t,r)})).then((function(i){return function(t,r,i){var u,c;return e(this,void 0,void 0,(function(){var e;return n(this,(function(n){switch(n.label){case 0:return e=[],0===(e=null!=(a=t).tagName&&"SLOT"===a.tagName.toUpperCase()&&t.assignedNodes?o(t.assignedNodes()):d(t,HTMLIFrameElement)&&(null===(u=t.contentDocument)||void 0===u?void 0:u.body)?o(t.contentDocument.body.childNodes):o((null!==(c=t.shadowRoot)&&void 0!==c?c:t).childNodes)).length||d(t,HTMLVideoElement)?[2,r]:[4,e.reduce((function(t,e){return t.then((function(){return L(e,i)})).then((function(t){t&&r.appendChild(t)}))}),Promise.resolve())];case 1:return n.sent(),[2,r]}var a}))}))}(t,i,r)})).then((function(e){return A(t,e)})).then((function(t){return function(t,r){return e(this,void 0,void 0,(function(){var e,i,o,u,c,a,s,l,f,h,d,v,p;return n(this,(function(n){switch(n.label){case 0:if(0===(e=t.querySelectorAll?t.querySelectorAll("use"):[]).length)return[2,t];i={},p=0,n.label=1;case 1:return p<e.length?(o=e[p],(u=o.getAttribute("xlink:href"))?(c=t.querySelector(u),a=document.querySelector(u),c||!a||i[u]?[3,3]:(s=i,l=u,[4,L(a,r,!0)])):[3,3]):[3,4];case 2:s[l]=n.sent(),n.label=3;case 3:return p++,[3,1];case 4:if((f=Object.values(i)).length){for(h="http://www.w3.org/1999/xhtml",(d=document.createElementNS(h,"svg")).setAttribute("xmlns",h),d.style.position="absolute",d.style.width="0",d.style.height="0",d.style.overflow="hidden",d.style.display="none",v=document.createElementNS(h,"defs"),d.appendChild(v),p=0;p<f.length;p++)v.appendChild(f[p]);t.appendChild(d)}return[2,t]}}))}))}(t,r)}))]:[2,null]}))}))}var N=/url\((['"]?)([^'"]+?)\1\)/g,k=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,I=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function D(t,r,i,o,u){return e(this,void 0,void 0,(function(){var e,c,a,s;return n(this,(function(n){switch(n.label){case 0:return n.trys.push([0,5,,6]),e=i?function(t,e){if(t.match(/^[a-z]+:\/\//i))return t;if(t.match(/^\/\//))return window.location.protocol+t;if(t.match(/^[a-z]+:/i))return t;var n=document.implementation.createHTMLDocument(),r=n.createElement("base"),i=n.createElement("a");return n.head.appendChild(r),n.body.appendChild(i),e&&(r.href=e),i.href=t,i.href}(r,i):r,c=b(r),a=void 0,u?[4,u(e)]:[3,2];case 1:return s=n.sent(),a=x(s,c),[3,4];case 2:return[4,C(e,c,o)];case 3:a=n.sent(),n.label=4;case 4:return[2,t.replace((l=r,f=l.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1"),new RegExp("(url\\(['\"]?)(".concat(f,")(['\"]?\\))"),"g")),"$1".concat(a,"$3"))];case 5:return n.sent(),[3,6];case 6:return[2,t]}var l,f}))}))}function M(t){return-1!==t.search(N)}function H(t,r,i){return e(this,void 0,void 0,(function(){var e,o;return n(this,(function(n){return M(t)?(e=function(t,e){var n=e.preferredFontFormat;return n?t.replace(I,(function(t){for(;;){var e=k.exec(t)||[],r=e[0],i=e[2];if(!i)return"";if(i===n)return"src: ".concat(r,";")}})):t}(t,i),o=function(t){var e=[];return t.replace(N,(function(t,n,r){return e.push(r),t})),e.filter((function(t){return!y(t)}))}(e),[2,o.reduce((function(t,e){return t.then((function(t){return D(t,e,r,i)}))}),Promise.resolve(e))]):[2,t]}))}))}function V(t,r,i){var o;return e(this,void 0,void 0,(function(){var e,u;return n(this,(function(n){switch(n.label){case 0:return(e=null===(o=r.style)||void 0===o?void 0:o.getPropertyValue(t))?[4,H(e,null,i)]:[3,2];case 1:return u=n.sent(),r.style.setProperty(t,u,r.style.getPropertyPriority(t)),[2,!0];case 2:return[2,!1]}}))}))}function F(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,V("background",t,r)];case 1:return e.sent()?[3,3]:[4,V("background-image",t,r)];case 2:e.sent(),e.label=3;case 3:return[4,V("mask",t,r)];case 4:return e.sent()?[3,6]:[4,V("mask-image",t,r)];case 5:e.sent(),e.label=6;case 6:return[2]}}))}))}function j(t,r){return e(this,void 0,void 0,(function(){var e,i,o;return n(this,(function(n){switch(n.label){case 0:return(e=d(t,HTMLImageElement))&&!y(t.src)||d(t,SVGImageElement)&&!y(t.href.baseVal)?[4,C(i=e?t.src:t.href.baseVal,b(i),r)]:[2];case 1:return o=n.sent(),[4,new Promise((function(n,r){t.onload=n,t.onerror=r;var i=t;i.decode&&(i.decode=n),"lazy"===i.loading&&(i.loading="eager"),e?(t.srcset="",t.src=o):t.href.baseVal=o}))];case 2:return n.sent(),[2]}}))}))}function q(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){switch(n.label){case 0:return e=o(t.childNodes),i=e.map((function(t){return U(t,r)})),[4,Promise.all(i).then((function(){return t}))];case 1:return n.sent(),[2]}}))}))}function U(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return d(t,Element)?[4,F(t,r)]:[3,4];case 1:return e.sent(),[4,j(t,r)];case 2:return e.sent(),[4,q(t,r)];case 3:e.sent(),e.label=4;case 4:return[2]}}))}))}var O={};function B(t){return e(this,void 0,void 0,(function(){var e,r;return n(this,(function(n){switch(n.label){case 0:return null!=(e=O[t])?[2,e]:[4,fetch(t)];case 1:return[4,n.sent().text()];case 2:return r=n.sent(),e={url:t,cssText:r},O[t]=e,[2,e]}}))}))}function z(t,r){return e(this,void 0,void 0,(function(){var i,o,u,c,a=this;return n(this,(function(s){return i=t.cssText,o=/url\(["']?([^"')]+)["']?\)/g,u=i.match(/url\([^)]+\)/g)||[],c=u.map((function(u){return e(a,void 0,void 0,(function(){var e;return n(this,(function(n){return(e=u.replace(o,"$1")).startsWith("https://")||(e=new URL(e,t.url).href),[2,S(e,r.fetchRequestInit,(function(t){var e=t.result;return i=i.replace(u,"url(".concat(e,")")),[u,e]}))]}))}))})),[2,Promise.all(c).then((function(){return i}))]}))}))}function W(t){if(null==t)return[];for(var e=[],n=t.replace(/(\/\*[\s\S]*?\*\/)/gi,""),r=new RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){if(null===(u=r.exec(n)))break;e.push(u[0])}n=n.replace(r,"");for(var i=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi,o=new RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){var u;if(null===(u=i.exec(n))){if(null===(u=o.exec(n)))break;i.lastIndex=o.lastIndex}else o.lastIndex=i.lastIndex;e.push(u[0])}return e}function $(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){return e=[],i=[],t.forEach((function(e){if("cssRules"in e)try{o(e.cssRules||[]).forEach((function(t,n){if(t.type===CSSRule.IMPORT_RULE){var o=n+1,u=B(t.href).then((function(t){return z(t,r)})).then((function(t){return W(t).forEach((function(t){try{e.insertRule(t,t.startsWith("@import")?o+=1:e.cssRules.length)}catch(e){console.error("Error inserting rule from remote css",{rule:t,error:e})}}))})).catch((function(t){console.error("Error loading remote css",t.toString())}));i.push(u)}}))}catch(o){var n=t.find((function(t){return null==t.href}))||document.styleSheets[0];null!=e.href&&i.push(B(e.href).then((function(t){return z(t,r)})).then((function(t){return W(t).forEach((function(t){n.insertRule(t,e.cssRules.length)}))})).catch((function(t){console.error("Error loading remote stylesheet",t)}))),console.error("Error inlining remote css file",o)}})),[2,Promise.all(i).then((function(){return t.forEach((function(t){if("cssRules"in t)try{o(t.cssRules||[]).forEach((function(t){e.push(t)}))}catch(e){console.error("Error while reading CSS rules from ".concat(t.href),e)}})),e}))]}))}))}function _(t){return t.filter((function(t){return t.type===CSSRule.FONT_FACE_RULE})).filter((function(t){return M(t.style.getPropertyValue("src"))}))}function G(t,r){return e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:if(null==t.ownerDocument)throw new Error("Provided element is not within a Document");return[4,$(o(t.ownerDocument.styleSheets),r)];case 1:return[2,_(e.sent())]}}))}))}function J(t,r){return e(this,void 0,void 0,(function(){var e;return n(this,(function(n){switch(n.label){case 0:return[4,G(t,r)];case 1:return e=n.sent(),[4,Promise.all(e.map((function(t){var e=t.parentStyleSheet?t.parentStyleSheet.href:null;return H(t.cssText,e,r)})))];case 2:return[2,n.sent().join("\n")]}}))}))}function Q(t,r){return e(this,void 0,void 0,(function(){var e,i,o,u,c;return n(this,(function(n){switch(n.label){case 0:return null==r.fontEmbedCSS?[3,1]:(i=r.fontEmbedCSS,[3,5]);case 1:return r.skipFonts?(o=null,[3,4]):[3,2];case 2:return[4,J(t,r)];case 3:o=n.sent(),n.label=4;case 4:i=o,n.label=5;case 5:return(e=i)&&(u=document.createElement("style"),c=document.createTextNode(e),u.appendChild(c),t.firstChild?t.insertBefore(u,t.firstChild):t.appendChild(u)),[2]}}))}))}function X(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){var e,i,o,u;return n(this,(function(n){switch(n.label){case 0:return e=c(t,r),i=e.width,o=e.height,[4,L(t,r,!0)];case 1:return[4,Q(u=n.sent(),r)];case 2:return n.sent(),[4,U(u,r)];case 3:return n.sent(),function(t,e){var n=t.style;e.backgroundColor&&(n.backgroundColor=e.backgroundColor),e.width&&(n.width="".concat(e.width,"px")),e.height&&(n.height="".concat(e.height,"px"));var r=e.style;null!=r&&Object.keys(r).forEach((function(t){n[t]=r[t]}))}(u,r),[4,h(u,i,o)];case 4:return[2,n.sent()]}}))}))}function K(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){var e,i,o,u,s,f,h,d,v;return n(this,(function(n){switch(n.label){case 0:return e=c(t,r),i=e.width,o=e.height,[4,X(t,r)];case 1:return[4,l(n.sent())];case 2:return u=n.sent(),s=document.createElement("canvas"),f=s.getContext("2d"),h=r.pixelRatio||function(){var t,e;try{e=process}catch(t){}var n=e&&e.env?e.env.devicePixelRatio:null;return n&&(t=parseInt(n,10),Number.isNaN(t)&&(t=1)),t||window.devicePixelRatio||1}(),d=r.canvasWidth||i,v=r.canvasHeight||o,s.width=d*h,s.height=v*h,r.skipAutoScale||function(t){(t.width>a||t.height>a)&&(t.width>a&&t.height>a?t.width>t.height?(t.height*=a/t.width,t.width=a):(t.width*=a/t.height,t.height=a):t.width>a?(t.height*=a/t.width,t.width=a):(t.width*=a/t.height,t.height=a))}(s),s.style.width="".concat(d),s.style.height="".concat(v),r.backgroundColor&&(f.fillStyle=r.backgroundColor,f.fillRect(0,0,s.width,s.height)),f.drawImage(u,0,0,s.width,s.height),[2,s]}}))}))}t.getFontEmbedCSS=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){return[2,J(t,r)]}))}))},t.toBlob=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,K(t,r)];case 1:return[4,s(e.sent())];case 2:return[2,e.sent()]}}))}))},t.toCanvas=K,t.toJpeg=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,K(t,r)];case 1:return[2,e.sent().toDataURL("image/jpeg",r.quality||1)]}}))}))},t.toPixelData=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){var e,i,o,u;return n(this,(function(n){switch(n.label){case 0:return e=c(t,r),i=e.width,o=e.height,[4,K(t,r)];case 1:return u=n.sent(),[2,u.getContext("2d").getImageData(0,0,i,o).data]}}))}))},t.toPng=function(t,r){return void 0===r&&(r={}),e(this,void 0,void 0,(function(){return n(this,(function(e){switch(e.label){case 0:return[4,K(t,r)];case 1:return[2,e.sent().toDataURL()]}}))}))},t.toSvg=X}));
+
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bone:#e9dcc3;--bone-line:#a8946c}
+html.theme-light{--bg:#f6f9f9;--surface:#fff;--surface-hover:#edf3f3;--border:rgba(10,50,55,.13);--text:#10292d;--text-secondary:#4c6468;--accent:#0b7480;--accent-secondary:#3aa6b0;--positive:#08734f;--negative:#b4322f;--warning:#96590a}
+html.theme-dark{--bg:#0b1416;--surface:#132022;--surface-hover:#1b2c2f;--border:rgba(220,245,245,.13);--text:#e8f1f1;--text-secondary:#a0b5b7;--accent:#5cc4ce;--accent-secondary:#3aa6b0;--positive:#54c99a;--negative:#f08a83;--warning:#e5ad58;--bone:#cbbd9f;--bone-line:#8d7c5a}
+body{font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s}
+main{max-width:1080px;margin:0 auto;padding:72px 24px 56px}
+section,header{margin-bottom:72px}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6vw,3.75rem);font-weight:700;margin-bottom:20px;padding-right:48px}
+h2{font-size:2rem;font-weight:600;margin-bottom:12px}
+h3{font-size:1.5rem;font-weight:600;margin-bottom:8px}
+.lead{font-size:1.25rem;max-width:40em}
+.sub{color:var(--text-secondary);max-width:42em;margin-bottom:28px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:24px;transition:box-shadow .2s}
+.card:hover{box-shadow:0 6px 18px rgba(0,30,35,.1)}
+ul{padding-left:20px}li{margin:8px 0}li::marker{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;border-top:1px solid var(--border);padding-top:24px}
+.stats b{display:block;font-size:2.25rem;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.stats span{color:var(--text-secondary)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:32px}
+.stage svg{width:100%;max-height:400px;display:block}
+.stage svg *{transition:all .45s ease}
+.tabs{display:flex;gap:8px;margin-bottom:24px}
+.tabs button{flex:1;min-height:48px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);font:600 1rem inherit;font-family:inherit;cursor:pointer}
+.tabs button:hover{background:var(--surface-hover)}
+.tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--accent-secondary);outline-offset:2px}
+#stText{min-height:15em}#stText p{margin-top:10px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;color:var(--text-secondary);margin-top:12px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-weight:600}thead th{color:var(--text-secondary);font-size:.9rem}
+details{border-bottom:1px solid var(--border)}
+summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:1.125rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"–"}
+details div{padding:0 0 20px;max-width:44em}
+.warn{border-color:var(--negative)}.warn h2{color:var(--negative)}
+footer{color:var(--text-secondary);font-size:.9rem;border-top:1px solid var(--border);padding-top:24px}
+footer a{color:var(--accent)}footer p{margin-bottom:10px}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.animate{animation:fadeInUp .5s ease-out both}
+.viz-menu{position:fixed;top:16px;right:16px;z-index:99}
+.viz-menu-toggle{width:44px;height:44px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.viz-menu-dropdown{position:absolute;top:52px;right:0;min-width:190px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;display:none}
+.viz-menu-dropdown.open{display:block}
+.viz-menu-dropdown button{width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:6px;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.viz-menu-dropdown button:hover{background:var(--surface-hover)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--surface);padding:10px;z-index:100}
+@media(max-width:768px){.stage,.two{grid-template-columns:1fr}.stage{padding:20px}#stText{min-height:0}section,header{margin-bottom:56px}}
+@media(max-width:560px){main{padding:64px 16px 40px}.stats{grid-template-columns:1fr;gap:16px}h2{font-size:1.75rem}h3{font-size:1.35rem}.card{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.viz-menu{display:none}.card,tr{break-inside:avoid}main{padding:0}section,header{margin-bottom:32px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Đến nội dung chính</a>
+<div class="viz-menu">
+<button class="viz-menu-toggle" onclick="toggleMenu()" aria-label="Mở menu"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+<div class="viz-menu-dropdown" id="vizMenuDropdown">
+<button onclick="cycleTheme()" id="themeLabel">Giao diện tối</button>
+<button onclick="downloadImage()">Tải ảnh PNG</button>
+<button onclick="window.print()">In / lưu PDF</button>
+</div></div>
+
+<main id="main-content">
+<header class="animate">
+<h1>Thoái hóa khớp gối</h1>
+<p class="lead">Lớp sụn bọc đầu xương ở gối mỏng dần, xương bên dưới và các mô quanh khớp cũng thay đổi theo. Kết quả là gối đau khi vận động và cứng lại sau khi nghỉ. Bệnh không đảo ngược được, nhưng phần lớn người bệnh có thể giảm đau và đi lại tốt hơn.</p>
+<div class="stats">
+<div><b>365 triệu</b><span>người trên thế giới bị ở khớp gối, vị trí hay gặp nhất</span></div>
+<div><b>73%</b><span>người bị thoái hóa khớp nói chung trên 55 tuổi</span></div>
+<div><b>60%</b><span>người bị thoái hóa khớp nói chung là nữ</span></div>
+</div>
+</header>
+
+<section aria-labelledby="h-stage">
+<h2 id="h-stage">Trong khớp gối xảy ra điều gì</h2>
+<p class="sub">Chọn từng độ để xem khớp thay đổi. Cách chia này dựa trên phim X-quang (thang Kellgren–Lawrence).</p>
+<div class="card stage">
+<div>
+<svg viewBox="40 0 280 390" role="img" aria-labelledby="svgT"><title id="svgT">Hình minh họa khớp gối nhìn từ phía trước</title>
+<path id="fc" d="M78 160C78 190 110 200 140 196C160 193 168 178 180 178C192 178 200 193 220 196C250 200 282 190 282 160" fill="none" stroke="var(--accent-secondary)" stroke-linecap="round"/>
+<path d="M125 -5V90C120 120 80 125 78 160C78 190 110 200 140 196C160 193 168 178 180 178C192 178 200 193 220 196C250 200 282 190 282 160C280 125 240 120 235 90V-5Z" fill="var(--bone)" stroke="var(--bone-line)" stroke-width="2"/>
+<g class="sp"><path d="M79 150L58 178L88 184Z"/><path d="M281 150L302 178L272 184Z"/></g>
+<g id="tib">
+<rect id="tc" x="84" width="192" rx="4" fill="var(--accent-secondary)"/>
+<path d="M78 8Q80 0 92 0H268Q280 0 282 8C280 45 236 60 232 95V190H128V95C124 60 80 45 78 8Z" fill="var(--bone)" stroke="var(--bone-line)" stroke-width="2"/>
+<g class="sp"><path d="M80 24L56 4L92 1Z"/><path d="M280 24L304 4L268 1Z"/></g>
+</g>
+</svg>
+<div class="key"><span><i style="background:var(--bone)"></i>Xương</span><span><i style="background:var(--accent-secondary)"></i>Sụn</span><span><i style="background:var(--negative)"></i>Gai xương</span></div>
+</div>
+<div>
+<div class="tabs" role="group" aria-label="Chọn độ thoái hóa"></div>
+<div id="stText" aria-live="polite"></div>
+</div>
+</div>
+<p class="sub" style="margin:16px 0 0">Hình vẽ đơn giản hóa. Mức độ trên phim không luôn khớp với mức độ đau: có người phim nặng mà đau ít, và ngược lại.</p>
+</section>
+
+<section class="two">
+<div><h2>Dấu hiệu thường gặp</h2><ul>
+<li>Đau khi đi lại, leo cầu thang, ngồi xổm; đỡ khi nghỉ</li>
+<li>Cứng gối buổi sáng, thường không quá 30 phút</li>
+<li>Cứng lại khi đứng dậy sau lúc ngồi lâu</li>
+<li>Có tiếng lạo xạo khi co duỗi</li>
+<li>Gối sưng từng đợt, khó duỗi thẳng hoặc gập hết</li></ul></div>
+<div><h2>Ai dễ mắc hơn</h2><ul>
+<li>Người lớn tuổi, nhất là phụ nữ</li>
+<li>Người thừa cân, béo phì</li>
+<li>Người từng chấn thương gối: đứt dây chằng, rách sụn chêm</li>
+<li>Người làm việc phải quỳ, ngồi xổm, mang vác nặng nhiều</li>
+<li>Người có người thân bị thoái hóa khớp, hoặc trục chân bị lệch</li></ul></div>
+</section>
+
+<section class="card warn" aria-labelledby="h-warn">
+<h2 id="h-warn">Khi nào cần đi khám sớm</h2>
+<ul><li><strong>Khám ngay trong ngày:</strong> gối đột ngột sưng nóng đỏ, đau dữ dội, nhất là kèm sốt. Có thể là nhiễm khuẩn khớp hoặc gút.</li>
+<li><strong>Khám ngay trong ngày:</strong> sau té ngã mà không chống chân được hoặc gối biến dạng.</li>
+<li><strong>Khám sớm:</strong> cứng khớp buổi sáng kéo dài, đau cả khi nghỉ hoặc về đêm, sụt cân không rõ lý do, đau tăng nhanh.</li></ul>
+</section>
+
+<section aria-labelledby="h-treat">
+<h2 id="h-treat">Điều trị: vận động và cân nặng là nền tảng</h2>
+<p class="sub">Thuốc giúp đỡ đau để tập được, không thay thế việc tập. Nội dung dưới đây dựa chủ yếu trên hướng dẫn NICE (Anh, 2022).</p>
+<details name="t" open><summary>Tập luyện đều đặn</summary><div>Tập mạnh cơ đùi trước, tập đứng lên ngồi xuống ghế, đi bộ, đạp xe hoặc bơi. Lúc mới tập có thể đau hơn một chút, nhưng tập đều sẽ giúp giảm đau và đi lại tốt hơn. Bắt đầu nhẹ, tăng dần, tốt nhất là có kỹ thuật viên hướng dẫn.</div></details>
+<details name="t"><summary>Giảm cân nếu thừa cân</summary><div>Trong một nghiên cứu ở người lớn tuổi thừa cân bị thoái hóa gối, mỗi 1 kg giảm được tương ứng với khoảng 4 kg lực bớt đè lên gối ở mỗi bước đi. Giảm được bao nhiêu cũng có ích; giảm 10% cân nặng nhiều khả năng tốt hơn 5%.</div></details>
+<details name="t"><summary>Thuốc giảm đau</summary><div>Thường bắt đầu bằng gel kháng viêm bôi tại chỗ. Nếu không đủ, bác sĩ có thể cân nhắc thuốc kháng viêm uống kèm thuốc bảo vệ dạ dày. Người có bệnh dạ dày, thận, tim mạch hoặc đang dùng thuốc chống đông không nên tự mua thuốc kháng viêm.</div></details>
+<details name="t"><summary>Tiêm khớp</summary><div>Tiêm corticoid có thể giảm đau ngắn hạn, khi các thuốc khác không hiệu quả hoặc để hỗ trợ việc tập. NICE khuyến cáo không tiêm axit hyaluronic (“tiêm chất nhờn”), dù nhiều nơi vẫn dùng. Hãy hỏi bác sĩ về lợi ích và chi phí trước khi quyết định.</div></details>
+<details name="t"><summary>Phẫu thuật thay khớp</summary><div>Được cân nhắc khi đau và hạn chế vận động ảnh hưởng nhiều đến cuộc sống mà các cách khác không còn đủ. Quyết định dựa vào triệu chứng, không chỉ dựa vào phim X-quang.</div></details>
+</section>
+
+<section aria-labelledby="h-myth">
+<h2 id="h-myth">Những điều hay bị hiểu nhầm</h2>
+<table><thead><tr><th scope="col">Nhiều người nghĩ</th><th scope="col">Thực tế</th></tr></thead><tbody>
+<tr><th scope="row">Đau gối thì phải kiêng đi lại</th><td>Nghỉ lâu làm cơ yếu, gối càng kém vững. Vận động vừa sức là cách điều trị chính.</td></tr>
+<tr><th scope="row">Uống glucosamine để tái tạo sụn</th><td>Chưa có bằng chứng thuyết phục. NICE khuyến cáo không dùng để điều trị thoái hóa khớp.</td></tr>
+<tr><th scope="row">Phải chụp phim mới biết bệnh</th><td>Từ 45 tuổi, đau khi vận động và không cứng khớp buổi sáng quá 30 phút thì bác sĩ thường chẩn đoán được qua thăm khám.</td></tr>
+<tr><th scope="row">Già thì phải chịu</th><td>Tuổi làm tăng nguy cơ, nhưng triệu chứng có thể cải thiện ở mọi lứa tuổi.</td></tr>
+</tbody></table>
+</section>
+
+<footer>
+<p>Thông tin mang tính giáo dục sức khỏe, không thay thế việc khám và tư vấn của bác sĩ.</p>
+<p>Nguồn: <a href="https://www.who.int/news-room/fact-sheets/detail/osteoarthritis">WHO, Osteoarthritis (2023)</a> · <a href="https://www.nice.org.uk/guidance/ng226">NICE NG226 (2022)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/15986358/">Messier và cộng sự (2005)</a></p>
+</footer>
+</main>
+<script>
+var S=[
+["Bình thường","Sụn dày và trơn, hai đầu xương trượt lên nhau nhẹ nhàng.","Không có triệu chứng do thoái hóa, co duỗi gối dễ dàng.",11,0],
+["Nghi ngờ","Có thể có gai xương rất nhỏ, khe khớp gần như bình thường.","Nhiều người chưa đau, hoặc chỉ đau sau khi vận động nhiều.",10,.3],
+["Nhẹ","Thấy rõ gai xương, khe khớp có thể bắt đầu hẹp.","Có thể đau khi leo cầu thang, cứng gối sau khi ngồi lâu.",8,.55],
+["Trung bình","Khe khớp hẹp rõ, có nhiều gai xương, xương dưới sụn bắt đầu đặc lại.","Đau thường xuyên hơn khi đi lại, gối có thể sưng từng đợt.",4,.8],
+["Nặng","Khe khớp hẹp nhiều, sụn gần như mất, gai xương lớn, đầu xương biến dạng.","Có thể đau cả khi nghỉ, đi lại khó, chân có thể bị lệch trục.",.7,1.1]];
+var tabs=document.querySelector('.tabs');
+S.forEach(function(s,i){var b=document.createElement('button');b.textContent=i;b.setAttribute('aria-label','Độ '+i+': '+s[0]);b.onclick=function(){show(i)};tabs.appendChild(b)});
+function show(i){var s=S[i],t=s[3];
+[].forEach.call(tabs.children,function(b,j){b.setAttribute('aria-pressed',j===i)});
+document.getElementById('stText').innerHTML='<h3>Độ '+i+': '+s[0]+'</h3><p><strong>Trên phim và trong khớp:</strong> '+s[1]+'</p><p><strong>Người bệnh thường thấy:</strong> '+s[2]+'</p>';
+document.getElementById('fc').style.strokeWidth=t*2+2;
+document.getElementById('tib').style.transform='translateY('+(199+t*2+(i<4?5:1))+'px)';
+var r=document.getElementById('tc');r.setAttribute('y',-t);r.setAttribute('height',t+2);
+document.querySelectorAll('.sp path').forEach(function(p){p.style.cssText='fill:var(--negative);transform-box:fill-box;transform-origin:center;transform:scale('+s[4]+')'});}
+show(0);
+function toggleMenu(){document.getElementById('vizMenuDropdown').classList.toggle('open')}
+function closeMenu(){document.getElementById('vizMenuDropdown').classList.remove('open')}
+document.addEventListener('click',function(e){if(!e.target.closest('.viz-menu'))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+var currentTheme='light';try{currentTheme=localStorage.getItem('viz-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
+function applyTheme(t){currentTheme=t;document.documentElement.className='theme-'+t;document.getElementById('themeLabel').textContent=t==='dark'?'Giao diện sáng':'Giao diện tối';try{localStorage.setItem('viz-theme',t)}catch(e){}}
+function cycleTheme(){applyTheme(currentTheme==='dark'?'light':'dark')}
+applyTheme(currentTheme);
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.removeAttribute('name');d.open=true})});
+addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(d,i){d.open=i===0;d.setAttribute('name','t')})});
+async function downloadImage(){closeMenu();try{var u=await htmlToImage.toPng(document.body,{pixelRatio:2,backgroundColor:getComputedStyle(document.body).backgroundColor,filter:function(n){return !n.classList||!n.classList.contains('viz-menu')}});var a=document.createElement('a');a.href=u;a.download='thoai-hoa-khop-goi.png';a.click()}catch(e){alert('Chưa tải được ảnh. Hãy kiểm tra kết nối mạng rồi thử lại.')}}
+</script>
+</body></html>
